@@ -80,11 +80,13 @@ footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid 
 .geo-nav a:focus-visible{outline:3px solid #07887880;outline-offset:3px}
 @media(max-width:590px){.geo-nav{align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:10px}.geo-nav nav{width:100%;justify-content:flex-start;gap:4px}.geo-nav nav a{font-size:12px;padding:7px 10px}.geo-brand svg{width:32px;height:32px}.geo-brand b{font-size:22px}}
 
+
+@media(max-width:780px){.geo-nav{flex-wrap:wrap;gap:12px}.geo-nav nav{justify-content:flex-start}}
 </style>
 </head>
 <body>
 <main>
-  <header class="geo-nav"><a class="geo-brand" href="./index.html" aria-label="GeoLab 地理交互实验室首页"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#203849"/><path d="M20 3a17 17 0 0 1 0 34c8-9 8-25 0-34Z" fill="#efc76d"/><ellipse cx="20" cy="20" rx="9" ry="17" fill="none" stroke="#fffdf8" opacity=".68" stroke-width=".9"/><path d="M4 20h32M7 11.5h26M7 28.5h26" fill="none" stroke="#fffdf8" opacity=".56" stroke-width=".9"/></svg><span><b>GeoLab<span class="geo-dot">.</span></b><small>地理交互实验室</small></span></a><nav aria-label="实验室导航"><a href="./index.html">实验室首页</a><a href="./terminator.html" aria-current="page">晨昏线</a><a href="./sun-shadow.html">太阳与日影</a></nav></header>
+  <header class="geo-nav"><a class="geo-brand" href="./index.html" aria-label="GeoLab 地理交互实验室首页"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#203849"/><path d="M20 3a17 17 0 0 1 0 34c8-9 8-25 0-34Z" fill="#efc76d"/><ellipse cx="20" cy="20" rx="9" ry="17" fill="none" stroke="#fffdf8" opacity=".68" stroke-width=".9"/><path d="M4 20h32M7 11.5h26M7 28.5h26" fill="none" stroke="#fffdf8" opacity=".56" stroke-width=".9"/></svg><span><b>GeoLab<span class="geo-dot">.</span></b><small>地理交互实验室</small></span></a><nav aria-label="实验室导航"><a href="./index.html">实验室首页</a><a href="./terminator.html" aria-current="page">晨昏线</a><a href="./sun-shadow.html">太阳与日影</a><a href="./solar-calculation.html">高度公式推导</a></nav></header>
   <section class="heading">
     <div><p class="kicker">EXPERIMENT 01 / Solar geometry · Interactive atlas</p><h1>晨昏线<span> · </span>地球的一年</h1><p class="sub">把球面展开，沿着光与暗的边界，读懂四季与昼夜。</p></div>
     <div class="heading-tag">等距圆柱投影<br>高中地理 · 理想几何模型</div>

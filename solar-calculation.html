@@ -1,0 +1,216 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正午太阳高度公式推导 · GeoLab</title><meta name="description" content="从地轴、赤道、太阳直射点、观测纬度及地平面出发，逐步推导正午太阳高度角公式。"><style>
+:root{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--ink:#203849;--muted:#637680;--teal:#078878;--gold:#d58d34;--blue:#587da6;--rose:#bb5765;--paper:#f5f2eb;--card:#fffdf8;--line:#d9dfd8;background:var(--paper);color:var(--ink);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}main{max-width:1390px;margin:auto;padding:26px 26px 32px}h1,h2,h3,p{margin:0}p{line-height:1.75}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #07887880;outline-offset:3px}svg{display:block;width:100%;height:auto}svg text{font-family:inherit}
+.hero{margin:26px 0 20px}.eyebrow{font-size:11px;letter-spacing:.12em;font-weight:750;color:var(--teal)}h1{font-size:clamp(30px,4.5vw,51px);letter-spacing:-.05em;line-height:1.16;margin:8px 0 9px}h1 em{font-style:normal;color:var(--teal)}.sub{font-size:14px;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:0;padding:16px;box-shadow:0 8px 24px #20384908}.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.head h2{font-size:18px}.tag{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted);white-space:nowrap}.small{font-size:12px;color:var(--muted);line-height:1.65}
+.progress{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:17px 0 13px}.step{padding:10px 8px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;min-width:0;line-height:1.45;font-size:12px}.step b{display:block;font-size:11px;letter-spacing:.05em;margin-bottom:3px}.step[aria-current=step]{background:#e1eee7;border-color:#8dbbad;color:#086e61;font-weight:750}.step.done{border-color:#b7cfc2;color:#08796a}.step:hover{border-color:var(--teal)}
+.layout{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(280px,1fr);align-items:start;gap:15px}.plot{margin-top:10px;border:1px solid #dce5df;border-radius:10px;background:linear-gradient(#f2f5ee,#eef1e6);overflow:hidden}.localplot{margin-top:10px;background:#f4f5ec;border:1px solid #dce5df;border-radius:10px;overflow:hidden}.plot svg{max-height:580px}.localplot svg{max-height:300px}.legend{display:flex;flex-wrap:wrap;gap:7px 16px;margin:10px 0 0;font-size:11px;color:var(--muted)}.legend span{display:inline-flex;gap:6px;align-items:center}.sw{width:14px;height:3px;background:var(--c);border-radius:2px}.sw.dot{height:8px;width:8px;border-radius:50%}
+.field{border-top:1px solid var(--line);padding:13px 0}.field.first{border:0;padding-top:10px}.field label{font-weight:700;font-size:13px}.field-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.numwrap{display:flex;gap:4px;align-items:center;color:var(--muted);font-size:12px}input[type=number]{width:90px;padding:7px 8px;border:1px solid #cbd6ce;background:#f8f9f4;border-radius:7px;color:var(--ink);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--teal);margin:10px 0 0;min-height:22px}.range{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.buttons{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.buttons button,.advance button,.choice button{border:1px solid var(--line);border-radius:7px;padding:8px 9px;background:var(--card);color:var(--ink);font-size:12px}.buttons button:hover,.advance button:hover,.choice button:hover{border-color:var(--teal)}.buttons button{flex:1;white-space:nowrap}.choice{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}.choice button[aria-pressed=true]{background:#e1eee7;border-color:#9bc6b8;color:#066d60;font-weight:700}.advance{display:grid;grid-template-columns:1fr 1.6fr;gap:7px;margin-top:12px}.advance button.primary{background:var(--ink);color:white;border-color:var(--ink);font-weight:700}.advance button:disabled{opacity:.4;cursor:not-allowed}.error{color:#a63e46;font-size:12px;margin:6px 0}.stepnote{background:#f0f3ea;border-radius:9px;padding:12px;margin-top:13px}.stepnote h3{font-size:14px;color:var(--teal);margin-bottom:6px}.stepnote p{font-size:13px;color:var(--ink)}
+.proof{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:15px;margin-top:15px}.formula{font-size:clamp(17px,2.5vw,25px);font-weight:750;letter-spacing:-.025em;color:var(--teal);padding:12px;background:#edf1e9;border-radius:8px;margin:12px 0;overflow-wrap:anywhere;line-height:1.6}.proof ol{margin:12px 0;padding-left:22px}.proof li{font-size:14px;line-height:1.8;margin:8px 0}.answer{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.answer div{padding:11px;border:1px solid var(--line);border-radius:8px;background:#f4f5ee}.answer span{display:block;color:var(--muted);font-size:11px}.answer strong{display:block;color:var(--teal);font-size:27px;letter-spacing:-.04em;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.question{font-size:13px;color:var(--muted);margin-top:10px}.case-note{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)}.footnotes{margin-top:15px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:12px;font-size:13px}.footnotes summary{font-weight:700;cursor:pointer}.footnotes p{font-size:12px;color:var(--muted);margin-top:8px}footer{margin-top:24px;border-top:1px solid #aab8b3;padding-top:12px;display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.geo-nav{flex-wrap:wrap}.proof{grid-template-columns:1fr}.plot svg{max-height:none}}@media(max-width:560px){main{padding:14px 11px 24px}.hero{margin:18px 0 12px}.panel{padding:12px}.progress{gap:4px}.step{font-size:10px;padding:7px 4px}.step b{font-size:10px}.head h2{font-size:16px}.tag{font-size:9px}.answer strong{font-size:24px}footer{flex-wrap:wrap}}
+/* GeoLab shared navigation · local relative links for GitHub Pages */
+.geo-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 0 16px;border-bottom:1px solid #aab8b3}
+.geo-nav a{text-decoration:none;color:#203849}
+.geo-brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
+.geo-brand svg{width:37px;height:37px;overflow:visible}
+.geo-brand b{font-size:24px;letter-spacing:-.06em;line-height:1.05;display:block;font-weight:800}
+.geo-brand .geo-dot{color:#078878}
+.geo-brand small{display:block;font-size:10px;letter-spacing:.08em;color:#637680;margin-top:5px;font-weight:600;line-height:1.1}
+.geo-nav nav{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.geo-nav nav a{font-size:13px;padding:9px 12px;border-radius:7px;font-weight:600;white-space:nowrap}
+.geo-nav nav a:hover{background:#e9ede4;color:#08796a}
+.geo-nav nav a[aria-current="page"]{background:#e0eee7;color:#066d60}
+.geo-nav a:focus-visible{outline:3px solid #07887880;outline-offset:3px}
+@media(max-width:590px){.geo-nav{align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:10px}.geo-nav nav{width:100%;justify-content:flex-start;gap:4px}.geo-nav nav a{font-size:12px;padding:7px 10px}.geo-brand svg{width:32px;height:32px}.geo-brand b{font-size:22px}}
+</style></head><body><main><header class="geo-nav"><a class="geo-brand" href="./index.html" aria-label="GeoLab 地理交互实验室首页"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#203849"/><path d="M20 3a17 17 0 0 1 0 34c8-9 8-25 0-34Z" fill="#efc76d"/><ellipse cx="20" cy="20" rx="9" ry="17" fill="none" stroke="#fffdf8" opacity=".68" stroke-width=".9"/><path d="M4 20h32M7 11.5h26M7 28.5h26" fill="none" stroke="#fffdf8" opacity=".56" stroke-width=".9"/></svg><span><b>GeoLab<span class="geo-dot">.</span></b><small>地理交互实验室</small></span></a><nav aria-label="实验室导航"><a href="./index.html">实验室首页</a><a href="./terminator.html">晨昏线</a><a href="./sun-shadow.html">太阳与日影</a><a href="./solar-calculation.html" aria-current="page">高度公式推导</a></nav></header>
+<section class="hero"><p class="eyebrow">EXPERIMENT 03 / SOLAR GEOMETRY · FROM FIRST PRINCIPLES</p><h1>正午太阳高度：<em>公式从哪里来？</em></h1><p class="sub">先画地球，再画纬度、地平面和太阳光线。用一组相等的角与互余关系，推导出正午太阳高度公式，而不是先背公式。</p></section>
+<nav class="progress" aria-label="推导步骤"><button class="step" data-step="1"><b>01</b>地轴与赤道</button><button class="step" data-step="2"><b>02</b>两个纬度角</button><button class="step" data-step="3"><b>03</b>地平面与天顶</button><button class="step" data-step="4"><b>04</b>找出天顶角</button><button class="step" data-step="5"><b>05</b>推导高度公式</button></nav>
+<section class="layout"><article class="panel"><div class="head"><h2>地球经线剖面</h2><span class="tag">MERIDIAN SECTION</span></div><p class="small">P 与 Q 位于同一条经线上，此时 P 的当地真太阳时为 12:00。</p><div class="plot"><svg id="earth" viewBox="0 0 740 500" role="img" aria-label="Meridian section showing Earth axis, equator, geographic latitudes, tangent horizon, and parallel solar rays"></svg></div>
+<div class="legend"><span><i class="sw" style="--c:#587da6"></i>地轴、赤道</span><span><i class="sw dot" style="--c:#078878"></i>P 观测点 / φ</span><span><i class="sw dot" style="--c:#d58d34"></i>Q 直射点 / δ</span><span><i class="sw" style="--c:#203849"></i>地平面 / 天顶</span><span><i class="sw" style="--c:#bb5765"></i>天顶角 z</span></div><p class="case-note" id="earthNote"></p></article>
+<aside class="panel"><div class="head"><h2>观察条件</h2><span class="tag">CONTROLS</span></div>
+<div class="field first"><div class="field-head"><label for="lat">所在地纬度 φ</label><div class="numwrap"><input type="number" id="lat" min="-90" max="90" step="any" value="40" inputmode="decimal"><span>°</span></div></div><input type="range" id="latRange" aria-label="所在地纬度 φ滑块" min="-90" max="90" step=".1" value="40"><div class="range"><span>90°S</span><span>0°</span><span>90°N</span></div><p class="small" id="latText"></p><div class="buttons"><button data-lat="-40">40°S</button><button data-lat="0">赤道</button><button data-lat="40">40°N</button></div></div>
+<div class="field "><div class="field-head"><label for="dec">太阳直射点纬度 δ</label><div class="numwrap"><input type="number" id="dec" min="-23.5" max="23.5" step="any" value="23.44" inputmode="decimal"><span>°</span></div></div><input type="range" id="decRange" aria-label="太阳直射点纬度 δ滑块" min="-23.5" max="23.5" step=".01" value="23.44"><div class="range"><span>23.5°S</span><span>0°</span><span>23.5°N</span></div><p class="small" id="decText"></p><div class="buttons"><button data-dec="23.44">夏至</button><button data-dec="0">二分日</button><button data-dec="-23.44">冬至</button></div></div>
+<div class="field"><label>观察参照系</label><div class="choice"><button data-view="axis" aria-pressed="true">固定地轴</button><button data-view="sun" aria-pressed="false">固定太阳光线</button></div><p class="small" id="viewNote">固定地轴，太阳方向随直射纬度改变。</p></div>
+<div class="field"><label>典型几何关系</label><div class="buttons"><button data-case="same">同半球</button><button data-case="opposite">异半球</button><button data-case="reverse">太阳在北</button></div><div class="buttons"><button data-case="direct">太阳直射</button><button data-case="polar">极夜</button><button id="reset">重置</button></div></div><p class="error" id="error" role="alert" hidden></p>
+<div class="stepnote"><h3 id="stepTitle"></h3><p id="stepText"></p></div><div class="advance"><button id="prev">← 上一步</button><button class="primary" id="next">下一步 →</button></div>
+</aside></section>
+<section class="proof"><article class="panel"><div class="head"><h2>把 P 点放大：地平面与太阳</h2><span class="tag">LOCAL GEOMETRY</span></div><div class="localplot"><svg id="local" viewBox="0 0 480 265" role="img" aria-label="Local horizon, zenith, zenith angle and solar altitude angle"></svg></div><p class="small" id="localNote" style="margin-top:8px"></p></article>
+<article class="panel" aria-live="polite"><div class="head"><h2>角度关系与推导</h2><span class="tag" id="stepCount">01 / 05</span></div><ol id="reasoning"></ol><div class="formula" id="formula"></div><div class="answer" id="answer" hidden><div><span>天顶角 z</span><strong id="zValue">—</strong></div><div><span>正午太阳高度 h</span><strong id="hValue">—</strong></div></div><p class="question" id="question"></p></article></section>
+<details class="footnotes"><summary>模型假设与适用范围</summary><p>球形地球、太阳光线平行、P 点与直射点 Q 处于同一经线的向阳经度（地方真太阳时 12:00）。纬度以北为正、南为负；地面局部视为球面的切平面，天顶方向沿地球半径向外。忽略大气折射与地形。太阳光箭头指向地球；计算天顶角时用的是朝向太阳的反方向。太阳位于地平线下时，h 为负的几何高度，实际不可见。极点处经线及方位退化，按纬度趋近极点的几何极限显示。</p><p>节气采用北半球命名，预设直射纬度 ±23.44°；也支持教材取整 ±23.5°。固定太阳光线视图只展示地轴相对于太阳光的投影倾斜变化，不代表地轴在真实太空中半年翻转。此实验推导正午公式，其他时刻可进入「太阳与日影」查看。</p></details>
+<footer><span>GeoLab / 03 · 正午太阳高度公式推导 / V1.2</span><span>Meridian geometry · Interactive derivation</span></footer></main><script>
+'use strict';
+const $=id=>document.getElementById(id),R=Math.PI/180,EPS=1e-8;
+const C={ink:'#203849',muted:'#637680',teal:'#078878',gold:'#d58d34',blue:'#587da6',rose:'#bb5765',line:'#a1b3ad',paper:'#f0f3e9'};
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),clean=x=>Math.abs(x)<EPS?0:x;
+const n=x=>Number(clean(x).toFixed(2)).toString(),deg=x=>n(x)+'°',lat=x=>Math.abs(x)<EPS?'0°（赤道）':deg(Math.abs(x))+(x>0?'N':'S');
+const pt=(o,r,a)=>[o[0]+r*Math.cos(a*R),o[1]-r*Math.sin(a*R)];
+const path=pts=>pts.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
+const line=(a,b,c=C.line,w=1,extra='')=>`<path d="${path([a,b])}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+const circle=(a,r,c,extra='')=>`<circle cx="${a[0].toFixed(2)}" cy="${a[1].toFixed(2)}" r="${r}" fill="${c}" ${extra}/>`;
+const txt=(a,s,c=C.ink,size=13,anchor='middle',extra='')=>`<text x="${a[0].toFixed(2)}" y="${a[1].toFixed(2)}" text-anchor="${anchor}" font-size="${size}" fill="${c}" ${extra}>${s}</text>`;
+const label=(a,s,c=C.ink,size=13,anchor='middle')=>txt(a,s,c,size,anchor,'font-weight="700" paint-order="stroke" stroke="#f0f3e9" stroke-width="3" stroke-linejoin="round"');
+const arc=(o,r,a,b,c,w=2)=>{if(Math.abs(b-a)<EPS)return '';const m=Math.max(1,Math.ceil(Math.abs(b-a)/2));return `<path d="${path(Array.from({length:m+1},(_,i)=>pt(o,r,a+(b-a)*i/m)))}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;};
+const defs=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="${C.gold}"/></marker></defs>`;
+function rightMark(o,a,b,size=11,color=C.ink){
+ const p=pt(o,size,a),q=pt(o,size,b),v=[p[0]+q[0]-o[0],p[1]+q[1]-o[1]];
+ return `<path d="${path([p,v,q])}" fill="none" stroke="${color}" stroke-width="1.2"/>`;
+}
+let stage=1,view='axis';
+const get=id=>$(id).valueAsNumber;
+const data=()=>{const p=get('lat'),d=get('dec'),z=Math.abs(p-d);return {p,d,z,h:clean(90-z)};};
+const names=['地轴与赤道','两个纬度角','地平面与天顶','找出相等的天顶角','由互余关系得到高度'];
+const notes=[
+ '从球心 O 出发，地轴连接南北极；赤道垂直于地轴。赤道面是所有纬度角的共同起算面。',
+ '连接球心与观测点 P、直射点 Q。OP 与赤道面的夹角为纬度 φ，OQ 与赤道面的夹角为直射纬度 δ。两者均以北为正、南为负。',
+ '沿 OP 向外延长得到天顶方向 Z。经过 P 作 OP 的垂线，就是经线剖面中的当地地平面。因此天顶与地平面相差 90°。',
+ '太阳距离地球很远，可把光线看作平行线。OQ 指向太阳；经过 P 作与 OQ 平行且同向的射线。它与天顶方向所夹的角 z，等于球心处 ∠POQ。',
+ '天顶角与太阳高度角在太阳位于地平线上方时互余：h + z = 90°。代入上一步得到的纬度差，就推导出了正午太阳高度公式。'
+];
+function earthDrawing({p,d,z,h}){
+ const O=[264,245],r=128,rot=view==='axis'?0:-d,a=p+rot,b=d+rot;
+ const P=pt(O,r,a),Q=pt(O,r,b),N=pt(O,r,90+rot),S=pt(O,r,-90+rot);
+ const labelNorth=pt(O,r+24,90+rot),labelSouth=pt(O,r+24,-90+rot);
+ let s=defs('sunArrow')+circle(O,r,'#e1e9df','stroke="#809e98" stroke-width="1.7"');
+ // Equator and axis are rotated together, keeping their right angle.
+ s+=line(pt(O,r+37,90+rot),pt(O,r+37,-90+rot),C.blue,1.7,'stroke-dasharray="7 4"');
+ s+=line(pt(O,r+29,180+rot),pt(O,r+29,rot),C.blue,1.8);
+ s+=rightMark(O,180+rot,90+rot,14,C.blue);
+ s+=circle(O,3.5,C.ink)+label([O[0]-12,O[1]+16],'O',C.ink,12);
+ s+=circle(N,3,C.blue)+circle(S,3,C.blue);
+ s+=label([labelNorth[0],labelNorth[1]-4],'N',C.blue,15)+label([labelSouth[0],labelSouth[1]+10],'S',C.blue,15);
+ const axisLabel=pt(O,r+65,90+rot),eqLabel=pt(O,r+41,180+rot);
+ s+=label([axisLabel[0],axisLabel[1]],'Earth axis',C.blue,12);
+ s+=label([eqLabel[0],eqLabel[1]-8],'Equator',C.blue,12,'start');
+ s+=line([550,16],[550,465],'#c6d2ca',1,'stroke-dasharray="4 5"');
+ s+=txt([18,24],view==='axis'?'AXIS FIXED':'SUNLIGHT FIXED',C.muted,11,'start','letter-spacing="1" font-weight="700"');
+ if(stage>=2){
+   s+=line(O,Q,C.gold,2.5)+line(O,P,C.teal,2.6);
+   s+=arc(O,47,rot,a,C.teal,2.8)+arc(O,72,rot,b,C.gold,2.6);
+   const pa=pt(O,47,(a+rot)/2),pb=pt(O,72,(b+rot)/2);
+   if(Math.abs(p)>3)s+=label([pa[0]-5,pa[1]+(p>0?-8:16)],'φ',C.teal,15);
+   if(Math.abs(d)>3)s+=label([pb[0]+7,pb[1]+(d>0?-8:16)],'δ',C.gold,15);
+   if(z<EPS){
+     s+=circle(P,8,C.gold,'stroke="#fffdf8" stroke-width="1.4"')+circle(P,4.5,C.teal);
+     const l=pt(P,18,a+65);s+=label([l[0],l[1]],'P = Q',C.teal,14,'start');
+   }else{
+     s+=circle(Q,5.5,C.gold,'stroke="#fffdf8" stroke-width="1.4"')+circle(P,5.5,C.teal,'stroke="#fffdf8" stroke-width="1.4"');
+     const lp=pt(P,19,a+(p>d?35:-35)),lq=pt(Q,19,b+(p>d?-45:45));
+     s+=label([lp[0],lp[1]+(p>d?-5:12)],'P',C.teal,15)+label([lq[0],lq[1]+(p>d?12:-5)],'Q',C.gold,15);
+   }
+   s+=txt([568,30],'LATITUDE',C.muted,10,'start','letter-spacing="1"');
+   s+=txt([568,53],'φ = '+n(p)+'°',C.teal,18,'start','font-weight="700"');
+   s+=txt([568,77],'δ = '+n(d)+'°',C.gold,18,'start','font-weight="700"');
+ }
+ if(stage>=3){
+   const Z=pt(P,71,a),T1=pt(P,82,a+90),T2=pt(P,82,a-90);
+   s+=line(T1,T2,C.ink,2.1)+line(P,Z,C.ink,1.8,'stroke-dasharray="5 4"');
+   s+=rightMark(P,a,p>=d?a+90:a-90,12,C.ink);
+   s+=label(pt(P,88,a),'Z',C.ink,14);
+   const horiz=pt(P,86,a+(p>=d?-90:90));
+   s+=label([horiz[0],horiz[1]+(p>=d?13:-6)],'Horizon',C.ink,12);
+ }
+ if(stage>=4){
+   // OQ, OP and a translated solar-direction vector at P establish the same included angle.
+   s+=arc(O,95,a,b,C.rose,3);
+   if(z>6){const l=pt(O,108,(a+b)/2);s+=label([l[0],l[1]+4],'z',C.rose,14);}
+   for(const offset of [-62,62]){
+     const base=pt(O,offset,b+90),surface=pt(base,Math.sqrt(r*r-offset*offset),b);
+     s+=line(pt(surface,155,b),pt(surface,4,b),C.gold,1.65,'marker-end="url(#sunArrow)" opacity=".7"');
+   }
+   if(z>EPS)s+=line(pt(Q,155,b),pt(Q,5,b),C.gold,2,'marker-end="url(#sunArrow)"');
+   const PtoSun=pt(P,158,b);
+   s+=line(P,PtoSun,C.gold,2.5,h<0?'stroke-dasharray="5 5"':'');
+   if(h>=0)s+=line(PtoSun,pt(P,7,b),C.gold,2,'marker-end="url(#sunArrow)"');
+   s+=arc(P,34,a,b,C.rose,3);
+   if(z>8){const l=pt(P,46,(a+b)/2);s+=label([l[0],l[1]+4],'z',C.rose,15);}
+   s+=txt([568,110],'PARALLEL RAYS',C.gold,11,'start','font-weight="700"');
+   s+=txt([568,132],'z = '+deg(z),C.rose,18,'start','font-weight="700"');
+ }
+ if(stage>=5){
+   const hStart=a+(p>=d?-90:90);
+   s+=arc(P,61,hStart,b,C.teal,3);
+   if(Math.abs(h)>8&&z>1){const l=pt(P,72,(hStart+b)/2);s+=label([l[0],l[1]+4],'h',C.teal,15);}
+   s+=txt([568,164],'SOLAR ALTITUDE',C.teal,11,'start','font-weight="700"');
+   s+=txt([568,190],'h = '+deg(h),C.teal,21,'start','font-weight="700"');
+ }
+ // Keep the explanatory footer clear of the construction.
+ s+=txt([18,482],stage>=4?'Sunlight arrows point toward Earth; z uses the opposite direction.':'Meridian plane · ideal spherical Earth',C.muted,11,'start');
+ $('earth').innerHTML=s;
+}
+function localDrawing({p,d,z,h}){
+ const O=[240,134],right=p>=d,angle=right?h:180-h,r=96;
+ let s=defs('localArrow');
+ if(stage<3){s+=txt([240,120],'Construct the local horizon in step 3',C.muted,15);s+=txt([240,144],'OP extended outward → zenith',C.muted,12);$('local').innerHTML=s;return;}
+ s+=`<path d="M25 134H455V226H25Z" fill="#dfe7d9" opacity=".75"/>`;
+ s+=line([25,134],[455,134],C.ink,2)+line(O,[240,23],C.ink,1.6,'stroke-dasharray="5 4"');
+ s+=rightMark(O,90,right?180:0,13,C.ink)+circle(O,4,C.teal);
+ s+=label([240,17],'Z / Zenith',C.ink,12)+label([240,151],'P',C.teal,13);
+ s+=txt([35,124],Math.abs(p)>=90-EPS?'Horizon':'N',C.ink,13,'start','font-weight="700"');
+ s+=txt([445,124],Math.abs(p)>=90-EPS?'Horizon':'S',C.ink,13,'end','font-weight="700"');
+ if(stage>=4){
+   const sun=pt(O,r,angle);
+   s+=line(O,sun,C.gold,2.5,h<0?'stroke-dasharray="5 4"':'');
+   if(h>=0)s+=line(sun,pt(O,7,angle),C.gold,1.5,'marker-end="url(#localArrow)"');
+   s+=circle(sun,15,C.gold,'opacity=".2"')+circle(sun,8,'#efbd56','stroke="#a97128" stroke-width="1.3"');
+   for(let i=0;i<8;i++)s+=line(pt(sun,11,i*45),pt(sun,16,i*45),C.gold,1.3);
+   s+=arc(O,39,90,angle,C.rose,3);
+   if(z>8){const l=pt(O,51,(90+angle)/2);s+=label([l[0],l[1]+4],'z',C.rose,14);}
+   s+=txt([23,22],'z = '+deg(z),C.rose,15,'start','font-weight="700"');
+   if(stage>=5){
+     const ha=right?0:180;
+     s+=arc(O,68,ha,angle,C.teal,3);
+     if(Math.abs(h)>8){const l=pt(O,80,(ha+angle)/2);s+=label([l[0],l[1]+4],'h',C.teal,14);}
+     s+=txt([457,22],'h = '+deg(h),C.teal,15,'end','font-weight="700"');
+   }
+   s+=txt([240,250],h<0?'Sun below horizon · geometric direction only':z<EPS?'Sun at zenith':h===0?'Sun on horizon':'Local meridian plane',h<0?C.blue:C.muted,12);
+ }
+ $('local').innerHTML=s;
+}
+function render(){
+ const {p,d,z,h}=data();
+ if(!Number.isFinite(p)||!Number.isFinite(d)||p<-90||p>90||d<-23.5||d>23.5){
+   $('error').hidden=false;$('error').textContent='请输入 −90° 至 90° 的观测纬度，以及 −23.5° 至 23.5° 的直射纬度。图形暂时保留上一次有效输入。';return;
+ }
+ $('error').hidden=true;
+ $('latText').textContent=lat(p)+' · 北正南负';
+ $('decText').textContent=lat(d)+' · 赤道面为共同基准';
+ document.querySelectorAll('[data-step]').forEach(b=>{const i=Number(b.dataset.step);b.classList.toggle('done',i<stage);if(i===stage)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+ $('viewNote').textContent=view==='axis'?'固定地轴，太阳方向随直射纬度改变。':'固定太阳光线方向，观察地轴与赤道面相对于光线的倾斜关系。';
+ $('prev').disabled=stage===1;
+ $('next').textContent=stage===5?'↺ 从第一步再推导':'下一步 →';
+ $('stepTitle').textContent='第 '+stage+' 步 / '+names[stage-1];
+ $('stepText').textContent=notes[stage-1]+(stage===5&&h<0?' 本例 z > 90°，所以 h 为负值，表示太阳位于地平线下。':'');
+ $('stepCount').textContent='0'+stage+' / 05';
+ const reasons=[
+ '地轴 NS ⟂ 赤道面，以赤道为纬度的起算面。',
+ '观测纬度 φ = '+deg(p)+'；直射纬度 δ = '+deg(d)+'。北纬为正，南纬为负。',
+ 'OP 的延长线是天顶方向；过 P 的地平面与 OP 垂直。',
+ 'OQ 与 P 点指向太阳的射线平行，OP 与 P 点天顶方向共线且同向。因此 z = ∠POQ = |φ − δ| = '+deg(z)+'。',
+ '地平面与天顶方向夹角为 90°，所以 h = 90° − z = 90° − '+deg(z)+' = '+deg(h)+'。'
+ ];
+ $('reasoning').replaceChildren(...reasons.slice(0,stage).map(str=>{const li=document.createElement('li');li.textContent=str;return li;}));
+ const formulas=['NS ⟂ Equator','φ = '+deg(p)+'，δ = '+deg(d),'Zenith ⟂ Horizon','z = |φ − δ| = '+deg(z),'h = 90° − |φ − δ|'];
+ $('formula').textContent=formulas[stage-1];
+ $('answer').hidden=stage<5;$('zValue').textContent=deg(z);$('hValue').textContent=deg(h);
+ $('question').textContent=stage<5?['思考：纬度为什么不是从地轴起算？','思考：两个点在同半球和异半球时，∠POQ 怎样变化？','思考：为什么不同纬度的当地地平面不平行？','思考：在 O 点和 P 点标出的两个 z 为什么相等？'][stage-1]:(h<0?'正午太阳仍在地平线以下，为理想几何极夜情形。':z<EPS?'P 与 Q 重合，太阳位于天顶，h = 90°。':Math.abs(p)>=90-EPS?'极点处方位退化，太阳高度按几何极限显示。':`本例正午太阳在${p>d?'正南':'正北'}；${h>0?'日影朝'+(p>d?'正北':'正南')+'。':'太阳恰在地平线上。'}`);
+ $('earthNote').textContent=stage<2?'先确定纬度的共同起算线——赤道。':stage<4?'绿色 OP 和金色 OQ 分别表示观测点与直射点的半径方向。':p*d<0?'异半球：纬度差为两者纬度绝对值之和。': '同半球或赤道：纬度差为两者带符号纬度的绝对差。';
+ $('localNote').textContent=stage<3?'第三步出现当地地平面和天顶。':stage===3?'P 点的地平面与天顶方向垂直。':stage===4?'玫红色 z 为太阳光的反方向与天顶方向之间的夹角。':'太阳高度 h 从地平面向太阳方向量取；地平线以下为负角。';
+ earthDrawing({p,d,z,h});localDrawing({p,d,z,h});
+}
+function setVal(id,val){$(id).value=val;$(id+'Range').value=val;}
+for(const id of ['lat','dec']){
+ $(id).addEventListener('input',()=>{if(Number.isFinite(get(id)))$(id+'Range').value=$(id).value;render();});
+ $(id+'Range').addEventListener('input',()=>{$(id).value=$(id+'Range').value;render();});
+}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{stage=Number(b.dataset.step);render();});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render();});
+document.querySelectorAll('[data-lat]').forEach(b=>b.onclick=()=>{setVal('lat',b.dataset.lat);render();});
+document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{setVal('dec',b.dataset.dec);render();});
+const cases={same:[40,23.44],opposite:[-30,23.44],reverse:[10,23.44],direct:[23.44,23.44],polar:[75,-23.44]};
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{const [p,d]=cases[b.dataset.case];setVal('lat',p);setVal('dec',d);render();});
+$('prev').onclick=()=>{stage=Math.max(1,stage-1);render();};
+$('next').onclick=()=>{stage=stage===5?1:stage+1;render();};
+$('reset').onclick=()=>{stage=1;view='axis';setVal('lat',40);setVal('dec',23.44);render();};
+render();
+</script></body></html>

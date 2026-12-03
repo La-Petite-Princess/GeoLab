@@ -26,10 +26,12 @@
 .geo-nav a:focus-visible{outline:3px solid #07887880;outline-offset:3px}
 @media(max-width:590px){.geo-nav{align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:10px}.geo-nav nav{width:100%;justify-content:flex-start;gap:4px}.geo-nav nav a{font-size:12px;padding:7px 10px}.geo-brand svg{width:32px;height:32px}.geo-brand b{font-size:22px}}
 
+
+@media(max-width:780px){.geo-nav{flex-wrap:wrap;gap:12px}.geo-nav nav{justify-content:flex-start}}
 </style>
 </head>
 <body><main>
-<header class="geo-nav"><a class="geo-brand" href="./index.html" aria-label="GeoLab 地理交互实验室首页"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#203849"/><path d="M20 3a17 17 0 0 1 0 34c8-9 8-25 0-34Z" fill="#efc76d"/><ellipse cx="20" cy="20" rx="9" ry="17" fill="none" stroke="#fffdf8" opacity=".68" stroke-width=".9"/><path d="M4 20h32M7 11.5h26M7 28.5h26" fill="none" stroke="#fffdf8" opacity=".56" stroke-width=".9"/></svg><span><b>GeoLab<span class="geo-dot">.</span></b><small>地理交互实验室</small></span></a><nav aria-label="实验室导航"><a href="./index.html">实验室首页</a><a href="./terminator.html">晨昏线</a><a href="./sun-shadow.html" aria-current="page">太阳与日影</a></nav></header>
+<header class="geo-nav"><a class="geo-brand" href="./index.html" aria-label="GeoLab 地理交互实验室首页"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#203849"/><path d="M20 3a17 17 0 0 1 0 34c8-9 8-25 0-34Z" fill="#efc76d"/><ellipse cx="20" cy="20" rx="9" ry="17" fill="none" stroke="#fffdf8" opacity=".68" stroke-width=".9"/><path d="M4 20h32M7 11.5h26M7 28.5h26" fill="none" stroke="#fffdf8" opacity=".56" stroke-width=".9"/></svg><span><b>GeoLab<span class="geo-dot">.</span></b><small>地理交互实验室</small></span></a><nav aria-label="实验室导航"><a href="./index.html">实验室首页</a><a href="./terminator.html">晨昏线</a><a href="./sun-shadow.html" aria-current="page">太阳与日影</a><a href="./solar-calculation.html">高度公式推导</a></nav></header>
 <section class="hero"><div><p class="eyebrow">EXPERIMENT 02 / Horizon · Altitude · Shadow</p><h1>太阳视运动<span>与日影</span>实验室</h1><p class="sub">追随一束阳光，观察四季的天球轨迹与大地上的影子。</p></div><div class="series">高中地理 · 理想几何模型<br><a href="./terminator.html">← 晨昏线实验室</a></div></section>
 <section class="layout">
 <article class="panel">
@@ -60,7 +62,7 @@
 <article class="panel"><div class="top"><div><h2>03 / 太阳高度与影长剖面</h2><p>沿太阳所在竖直平面观察，角度与比例同步</p></div><span class="tag">SIDE VIEW</span></div><div class="figure"><svg id="side" viewBox="0 0 540 330" role="img" aria-label="Vertical section illustrating solar altitude and shadow length"></svg></div><div class="formula">影长 = 杆高 ÷ tan(太阳高度角) <b id="shadowEquation"></b></div><p class="small" style="margin-top:8px" id="sideNote"></p></article>
 </section>
 <section class="two">
-<article class="panel"><div class="top"><div><h2>04 / 一天的太阳高度</h2><p>点击曲线调整地方时；虚线以下为夜间</p></div><span class="tag" id="dayTag">DAILY</span></div><div class="figure chart"><svg id="daily" viewBox="0 0 540 275" role="img" aria-label="Daily solar altitude curve"></svg></div><div class="formula">正午高度 <b id="noonH"></b> · 太阳位于 <b id="noonDir"></b></div></article>
+<article class="panel"><div class="top"><div><h2>04 / 一天的太阳高度</h2><p>点击曲线调整地方时；虚线以下为夜间</p></div><span class="tag" id="dayTag">DAILY</span></div><div class="figure chart"><svg id="daily" viewBox="0 0 540 275" role="img" aria-label="Daily solar altitude curve"></svg></div><div class="formula">正午高度 <b id="noonH"></b> · 太阳位于 <b id="noonDir"></b> · <a href="./solar-calculation.html">查看几何推导 →</a></div></article>
 <article class="panel"><div class="top"><div><h2>05 / 全年正午太阳高度</h2><p>点击曲线切换季节；正午太阳可能在北、南或头顶</p></div><span class="tag">ANNUAL</span></div><div class="figure chart"><svg id="annual" viewBox="0 0 540 275" role="img" aria-label="Annual meridian altitude curve"></svg></div><div class="formula">H<sub>noon</sub> = 90° − |φ − δ| <b id="noonEquation"></b></div></article>
 </section>
 <section class="insight"><article><h3>观察任务 A / 太阳一定正东升、正西落吗？</h3><p id="riseInsight"></p></article><article><h3>观察任务 B / 正午影子一定朝北吗？</h3><p>把纬度设为 0°，再播放全年正午。太阳直射点在北半球时，赤道正午太阳在北方、影子朝南；直射点南移至赤道以南后则相反。</p></article></section>
