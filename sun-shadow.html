@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>太阳视运动与日影实验室 · Earth Lab</title>
+<title>太阳视运动与日影 · GeoLab</title>
 <style>
 :root{--paper:#f5f2eb;--card:#fffdf8;--ink:#203849;--muted:#637680;--line:#d9dfd8;--teal:#078878;--gold:#d58d34;--blue:#587da6;--rose:#bb5765;--shadow:0 8px 24px #2038490b;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
 *{box-sizing:border-box}body{margin:0}main{max-width:1370px;margin:auto;padding:24px 26px 34px}a{color:var(--teal);text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer;padding:8px 11px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--card);font-size:13px}button:hover{border-color:var(--teal)}button.active{color:#06685a;background:#e1f0e9;border-color:#a5cfc3}button.primary{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #07887870;outline-offset:3px}input[type=range]{width:100%;margin:6px 0;accent-color:var(--teal);min-height:23px;cursor:pointer}input[type=checkbox]{accent-color:var(--teal)}h1,h2,h3,p{margin:0}p{line-height:1.65}h2{font-size:18px;letter-spacing:-.02em}h3{font-size:14px}svg{display:block;width:100%;height:auto}svg text{font-family:inherit}header.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 13px;border-bottom:1px solid #9caaa7;font-size:12px;color:var(--muted)}.brand{font-weight:750;letter-spacing:.12em;color:var(--ink)}.brand i{font-style:normal;color:var(--gold);margin-right:8px;font-size:20px}.hero{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:24px 0 19px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;margin-bottom:7px}.hero h1{font-size:clamp(29px,4.4vw,48px);line-height:1.12;letter-spacing:-.045em}.hero h1 span{color:var(--teal)}.sub{font-size:14px;color:var(--muted);margin-top:8px}.series{border-left:2px solid var(--teal);padding-left:12px;font-size:12px;color:var(--muted);white-space:nowrap}
@@ -10,11 +10,27 @@
 .block{border-bottom:1px solid var(--line);padding:12px 0}.block:last-child{border-bottom:0;padding-bottom:0}.labelrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}label,.label{font-size:13px;font-weight:650}output{color:var(--teal);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.range{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.buttons button{flex:1;white-space:nowrap;font-size:12px}.season-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:7px}.season-buttons button{padding:8px 4px;font-size:12px}.bigread{font-size:23px;line-height:1.25;font-weight:750;margin-top:4px;letter-spacing:-.02em}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}.stat{background:var(--card);border:1px solid var(--line);padding:13px;border-radius:11px;min-width:0}.stat .name{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:clamp(22px,3vw,31px);font-weight:750;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:5px 0 2px;line-height:1.2;overflow-wrap:anywhere}.stat:nth-child(1) strong{color:var(--gold)}.stat:nth-child(3) strong{color:var(--teal)}.stat:nth-child(4) strong{color:var(--rose)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}.figure{margin-top:9px;background:#f5f6ef;border:1px solid #e2e5dc;border-radius:10px;overflow:hidden}.figure.chart{background:none;border:0;margin-top:10px}.formula{font-size:13px;color:var(--ink);font-weight:650;background:#edf1e9;border-radius:7px;padding:9px 11px;line-height:1.6;margin-top:8px}.formula b{color:var(--teal)}.insight{margin-top:15px;border-top:1px solid #a9b6b1;padding:14px 1px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.insight p{font-size:13px;color:var(--muted);margin-top:5px}details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card);font-size:13px}summary{cursor:pointer;font-weight:650}details p{margin-top:8px;color:var(--muted);font-size:12px}footer{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #a9b6b1;margin-top:20px;padding-top:12px;font-size:11px;color:var(--muted)}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.controls header{grid-column:1/-1}.block{border-bottom:0;border-top:1px solid var(--line)}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){main{padding:13px 10px 22px}.hero{margin:17px 0}.series{display:none}.hero .sub{font-size:12px}.panel{padding:12px}.controls{display:block}.stats{grid-template-columns:repeat(2,1fr);gap:7px}.stat{padding:10px}.two,.insight{grid-template-columns:1fr;gap:9px}.view{flex-wrap:wrap}.view input{min-width:70px}.legend{gap:5px 10px}.top p,.small,.note{font-size:11px}footer{display:block}.mast{font-size:10px!important}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* GeoLab shared navigation · local relative links for GitHub Pages */
+.geo-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 0 16px;border-bottom:1px solid #aab8b3}
+.geo-nav a{text-decoration:none;color:#203849}
+.geo-brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
+.geo-brand svg{width:37px;height:37px;overflow:visible}
+.geo-brand b{font-size:24px;letter-spacing:-.06em;line-height:1.05;display:block;font-weight:800}
+.geo-brand .geo-dot{color:#078878}
+.geo-brand small{display:block;font-size:10px;letter-spacing:.08em;color:#637680;margin-top:5px;font-weight:600;line-height:1.1}
+.geo-nav nav{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.geo-nav nav a{font-size:13px;padding:9px 12px;border-radius:7px;font-weight:600;white-space:nowrap}
+.geo-nav nav a:hover{background:#e9ede4;color:#08796a}
+.geo-nav nav a[aria-current="page"]{background:#e0eee7;color:#066d60}
+.geo-nav a:focus-visible{outline:3px solid #07887880;outline-offset:3px}
+@media(max-width:590px){.geo-nav{align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:10px}.geo-nav nav{width:100%;justify-content:flex-start;gap:4px}.geo-nav nav a{font-size:12px;padding:7px 10px}.geo-brand svg{width:32px;height:32px}.geo-brand b{font-size:22px}}
+
 </style>
 </head>
 <body><main>
-<header class="mast"><div class="brand"><i>◉</i>地理观测室</div><span>EARTH LAB / 02 · SOLAR GEOMETRY</span></header>
-<section class="hero"><div><p class="eyebrow">Horizon · Altitude · Shadow</p><h1>太阳视运动<span>与日影</span>实验室</h1><p class="sub">追随一束阳光，观察四季的天球轨迹与大地上的影子。</p></div><div class="series">高中地理 · 理想几何模型<br><a href="https://la-petite-princess.github.io/terminator-earth/">← 晨昏线实验室</a></div></section>
+<header class="geo-nav"><a class="geo-brand" href="./index.html" aria-label="GeoLab 地理交互实验室首页"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#203849"/><path d="M20 3a17 17 0 0 1 0 34c8-9 8-25 0-34Z" fill="#efc76d"/><ellipse cx="20" cy="20" rx="9" ry="17" fill="none" stroke="#fffdf8" opacity=".68" stroke-width=".9"/><path d="M4 20h32M7 11.5h26M7 28.5h26" fill="none" stroke="#fffdf8" opacity=".56" stroke-width=".9"/></svg><span><b>GeoLab<span class="geo-dot">.</span></b><small>地理交互实验室</small></span></a><nav aria-label="实验室导航"><a href="./index.html">实验室首页</a><a href="./terminator.html">晨昏线</a><a href="./sun-shadow.html" aria-current="page">太阳与日影</a></nav></header>
+<section class="hero"><div><p class="eyebrow">EXPERIMENT 02 / Horizon · Altitude · Shadow</p><h1>太阳视运动<span>与日影</span>实验室</h1><p class="sub">追随一束阳光，观察四季的天球轨迹与大地上的影子。</p></div><div class="series">高中地理 · 理想几何模型<br><a href="./terminator.html">← 晨昏线实验室</a></div></section>
 <section class="layout">
 <article class="panel">
  <div class="top"><div><h2>01 / 三维地平圈</h2><p>正交投影天球 · 地面 N / E / S / W 为真实方位</p></div><span class="tag" id="skyStatus">DAYLIGHT</span></div>
@@ -49,7 +65,7 @@
 </section>
 <section class="insight"><article><h3>观察任务 A / 太阳一定正东升、正西落吗？</h3><p id="riseInsight"></p></article><article><h3>观察任务 B / 正午影子一定朝北吗？</h3><p>把纬度设为 0°，再播放全年正午。太阳直射点在北半球时，赤道正午太阳在北方、影子朝南；直射点南移至赤道以南后则相反。</p></article></section>
 <details><summary>模型公式、方位约定与使用范围</summary><p>纬度 φ 以北为正，太阳赤纬 δ 以北为正；当地真太阳时 t 的时角 H = 15°(t − 12)。局部东、北、天顶方向的太阳单位向量分别为 E = −cosδ sinH，N = cosφ sinδ − sinφ cosδ cosH，U = sinφ sinδ + cosφ cosδ cosH。太阳高度 h = arcsin(U)，方位 A = atan2(E,N)，从正北顺时针量至 360°。太阳位于天顶或天底时，方位角不定义。</p><p>当 h &gt; 0° 时，竖直杆高 g 的水平影尖坐标为 (−gE/U, −gN/U)。h = 0° 时理想几何影长无有限值；h &lt; 0° 时无直射日影。俯视图与天球地面以杆高为相对尺度，超出绘图范围时仅绘制截断方向；剖面随影长缩放并在极低太阳高度时截断。</p><p>季节采用理想公转角 θ，自北半球夏至为 0° 起，δ = arcsin(sin23.44° cosθ)。不对应具体年份的真实日期；不计地形、折射、太阳视半径、时区及均时差。南北极本身的方位退化，因此纬度限制为 ±89°。图中的 June/December solstice 始终按北半球命名。</p><p>参考：<a href="https://gml.noaa.gov/grad/solcalc/azel.html" target="_blank" rel="noopener">NOAA Solar Position Calculator</a> · <a href="https://astro.unl.edu/naap/motion3/sunpaths.html" target="_blank" rel="noopener">UNL Paths of the Sun</a>。网页无外部运行依赖。</p></details>
-<footer><span>地理观测室 / Earth Lab 02</span><span>Orthographic sky · Solar vector geometry · SVG + JavaScript</span></footer>
+<footer><span>GeoLab / 02 · 太阳视运动与日影</span><span>Orthographic sky · Solar vector geometry · SVG + JavaScript</span></footer>
 </main>
 <script>
 'use strict';
